@@ -1,0 +1,205 @@
+
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loja de Blusas de Time</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    /* ===== Tela inicial ===== */
+    #inicio {
+      background: linear-gradient(135deg, #ff0000, #000);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      height: 100vh;
+      text-align: center;
+    }
+    #inicio h1 {
+      font-size: 2.5em;
+    }
+    #inicio p {
+      margin: 20px 0;
+      font-size: 1.2em;
+    }
+    .btn {
+      background: #fff;
+      color: #000;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1.2em;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #ffd700;
+      color: #000;
+    }
+
+    /* ===== Loja ===== */
+    #loja {
+      display: none;
+      background-color: #eef2f3;
+      padding: 20px;
+      text-align: center;
+    }
+    #loja h1 {
+      color: #222;
+    }
+    select {
+      padding: 10px;
+      font-size: 16px;
+      margin: 20px 0;
+    }
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+    .produto {
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      width: 250px;
+      padding: 15px;
+    }
+    .produto img {
+      width: 100%;
+      border-radius: 5px;
+    }
+    .produto h3 {
+      margin: 10px 0;
+      font-size: 18px;
+    }
+    .produto button {
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .produto button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tela inicial -->
+  <section id="inicio">
+    <h1>Bem-vindo à Loja de Blusas de Time</h1>
+    <p>As melhores camisas dos clubes brasileiros estão aqui!</p>
+    <button class="btn" onclick="entrarLoja()">Entrar na Loja</button>
+  </section>
+
+  <!-- Loja -->
+  <section id="loja">
+    <h1>Buscador de Camisas de Time</h1>
+
+    <label for="timeSelect">Escolha o time:</label>
+    <select id="timeSelect" onchange="filtrarCamisas()">
+      <option value="">-- Selecione --</option>
+      <option value="cruzeiro">Cruzeiro</option>
+      <option value="atletico">Atlético Mineiro</option>
+    </select>
+
+    <div class="container" id="produtosContainer">
+      <!-- Produtos aparecerão aqui -->
+    </div>
+  </section>
+
+  <script>
+    function entrarLoja() {
+      document.getElementById("inicio").style.display = "none";
+      document.getElementById("loja").style.display = "block";
+    }
+
+    const produtos = [
+      {
+        time: 'cruzeiro',
+        nome: 'Moletom Treino Comissao Cruzeiro 24/25',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/8c6ce67c20dd4e088e1dc67a3771f80f_9366/Moletom_Treino_Comissao_Cruzeiro_24-25_Laranja_IP9528_01_laydown.jpg',
+        link: 'https://www.adidas.com.br/moletom-treino-comissao-cruzeiro-24-25/IP9528.html'
+      },
+      {
+        time: 'cruzeiro',
+        nome: 'Camisa Cruzeiro I 25/26',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/d5a7db8db9e8445cb49112be77042801_9366/Camisa_I_Cruzeiro_EC_25-26_Azul_IV6062_01_laydown.jpg',
+        link: 'https://www.adidas.com.br/camisa-i-cruzeiro-ec-25-26/IV6062.html'
+      },
+      {
+        time: 'cruzeiro',
+        nome: 'Camisa Cruzeiro Especial Goleiro',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/a5ebc9227e0641209a5f7b380b1be4fe_9366/Camisa_Cruzeiro_Especial_Goleiro_Cinza_KQ5227_HM51.jpg',
+        link: 'https://www.adidas.com.br/camisa-cruzeiro-especial-goleiro/KQ5227.html'
+      },
+      {
+        time: 'cruzeiro',
+        nome: 'Camisa II Cruzeiro 25',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/e8ee8ae0dd7b4d2a8491a37daeb98e77_9366/Camisa_II_Cruzeiro_25_Branco_IV6069_01_laydown.jpg',
+        link: 'https://www.adidas.com.br/camisa-ii-cruzeiro-25/IV6069.html'
+      },
+      {
+        time: 'atletico',
+        nome: 'Atlético Mineiro 25/26 Camisa 3',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/e0bd8647696641c6bd132864c9354922_9366/Atletico_Mineiro_25_Camisa_3_Preto_JI7294_21_model.jpg',
+        link: 'https://www.adidas.com.br/atletico-mineiro-25-camisa-3/JI7294.html'
+      },
+      {
+        time: 'atletico',
+        nome: 'Camisa II Atlético Mineiro 25/26',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/ad22b3bf4a0b4442b464b0fbc8e9c90b_9366/Camisa_II_Atletico_Mineiro_25-26_Branco_IV6072_01_laydown.jpg',
+        link: 'https://www.adidas.com.br/camisa-ii-atletico-mineiro-25-26/IV6072.html'
+      },
+      {
+        time: 'atletico',
+        nome: 'Camisa I Atlético Mineiro 25/26',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/72a7ba7d39744b1ca7de79e7c0b94be1_9366/Camisa_I_Atletico_Mineiro_25-26_Preto_IV6070_01_laydown.jpg',
+        link: 'https://www.adidas.com.br/camisa-i-atletico-mineiro-25-26/IV6070.html'
+      },
+      {
+        time: 'atletico',
+        nome: 'Camisa I Goleiro Atletico Mineiro 25/26',
+        imagem: 'https://assets.adidas.com/images/h_2000,f_auto,q_auto,fl_lossy,c_fill,g_auto/2709094e34a245c8bdc811217a381408_9366/Camisa_I_Goleiro_Atletico_Mineiro_25-26_Preto_IV6028_01_laydown.jpg',
+        link: 'https://www.adidas.com.br/camisa-i-goleiro-atletico-mineiro-25-26/IV6028.html'
+      }
+    ];
+
+    function filtrarCamisas() {
+      const timeSelecionado = document.getElementById('timeSelect').value;
+      const container = document.getElementById('produtosContainer');
+      container.innerHTML = ''; // limpa os produtos anteriores
+
+      if (!timeSelecionado) return;
+
+      const filtrados = produtos.filter(p => p.time === timeSelecionado);
+
+      filtrados.forEach(produto => {
+        const div = document.createElement('div');
+        div.classList.add('produto');
+
+        div.innerHTML = `
+          <img src="${produto.imagem}" alt="${produto.nome}">
+          <h3>${produto.nome}</h3>
+          <button onclick="window.open('${produto.link}', '_blank')">Comprar</button>
+        `;
+
+        container.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
